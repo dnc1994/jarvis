@@ -130,6 +130,16 @@ tags: []
 - `next` — committed, no hard date (default)
 - `someday` — nice-to-have, no commitment
 
+## Development
+
+After cloning, install the git hooks:
+
+```bash
+./scripts/install-hooks.sh
+```
+
+This sets up a `post-commit` hook that automatically syncs `skills/jarvis.md` to `~/.claude/skills/jarvis/SKILL.md` whenever that file is part of a commit.
+
 ## Requirements
 
 - [Claude Code](https://claude.ai/claude-code)
