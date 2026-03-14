@@ -132,8 +132,7 @@ Always append to the current month's log file for the relevant bucket (Todos, Re
 
 > This operation covers standalone todos in `Tasks/Todos/` only. For project tasks, use "Listing project tasks". For a combined view across all tasks, read both `Tasks/Todos/` and all `Tasks/Projects/<name>/` directories and merge the results sorted by bucket then due date.
 
-Read all `.md` files in `Tasks/Todos/` (not `logs/`), parse frontmatter, filter by requested criteria:
-- `status: open` (default — exclude done/cancelled)
+Use Grep to find all `.md` files in `Tasks/Todos/` (excluding `logs/`) that contain `status: open`, then read only those files. Filter the results by any additional requested criteria:
 - bucket filter if specified
 - due date filter if specified
 - tag filter if specified
@@ -166,7 +165,7 @@ For "what's blocked?" on standalone todos: filter tasks where `depends_on` is no
 
 ### Listing recurring tasks
 
-Read all `.md` files in `Tasks/Recurring/` (not `logs/`), filter by `status: active`. Sort by `next_due`.
+Use Grep to find all `.md` files in `Tasks/Recurring/` (excluding `logs/`) that contain `status: active`, then read only those files. Sort by `next_due`.
 
 For "what's due?" queries: include recurring tasks where `next_due` is within the requested window (default: today + 7 days).
 
